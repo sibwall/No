@@ -15,8 +15,7 @@
          <service 
             android:name=".YTService"
             android:exported="false"
-			android:process=":looper"
-            android:foregroundServiceType="specialUse">
+			android:foregroundServiceType="specialUse">
             <property 
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Background_WebView"/>
@@ -24,16 +23,12 @@
 
 		<activity android:name=".ZeroActivity"
             android:exported="false"
-			android:process=":looper"
 			android:launchMode="singleInstance"
-		    android:screenOrientation="portrait"
-			android:excludeFromRecents="true"/>
+		    android:screenOrientation="portrait"/>
 		
         <activity android:name=".MainActivity"
             android:exported="true"
-			android:process=":looper"
-			android:excludeFromRecents="true"
-            android:launchMode="singleInstance"
+			android:launchMode="singleInstance"
 			android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize">
 		<intent-filter>
              <action android:name="android.intent.action.MAIN" />
