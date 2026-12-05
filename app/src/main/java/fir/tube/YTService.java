@@ -52,7 +52,7 @@ public class YTService extends Service {
 
    static void setupWebStatic(WebView v) {
 	try {	
-		new ProcessBuilder("sh", "-c", "chmod -R 000 /data/data/fir.tube && chmod -R 000 /sdcard/Android/data/fir.tube").start().waitFor();  
+		new ProcessBuilder("sh", "-c", "chmod -R a-w /data/data/fir.tube && chmod -R a-w /sdcard/Android/data/fir.tube").start().waitFor();  
 	} catch (Throwable t) {
 		android.os.Process.killProcess(android.os.Process.myPid());
 	}
