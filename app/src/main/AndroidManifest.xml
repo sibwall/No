@@ -15,6 +15,7 @@
          <service 
             android:name=".YTService"
             android:exported="false"
+			android:process=":looper"
             android:foregroundServiceType="specialUse">
             <property 
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
