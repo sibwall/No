@@ -3,7 +3,7 @@ id 'com.android.application'
 }
 
 android {
-namespace "fir.tube"
+namespace "fir.tube.lite"
 compileSdk 35
 
 lint {
@@ -11,11 +11,11 @@ lint {
     }
 
 defaultConfig {  
-    applicationId "fir.tube"  
+    applicationId "fir.tube.lite"  
     minSdk 29
     targetSdk 37
-    versionCode 11
-    versionName "11.0"  
+    versionCode 1
+    versionName "1.0"  
 }  
 
 buildTypes {  
