@@ -1,4 +1,4 @@
-# FirTubeLite
+# FirTube-Lite
 
 FirTubeLite — simple webView-based browser for YouTube
 
