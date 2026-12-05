@@ -27,8 +27,7 @@ public class ZeroActivity extends Activity {
     return false;
     }
 	
-    static boolean wait = true;   
-	static boolean BlockUnknownLinksAndProtocols = true;   
+    static boolean BlockUnknownLinksAndProtocols = true;   
     static boolean rep = true;
     static boolean back = true;
     static boolean bannerBlock = true;
@@ -122,9 +121,7 @@ public class ZeroActivity extends Activity {
         btn.setTextColor(Color.WHITE);
         btn.setOnClickListener(v -> {
 			YTService.injectLogic(MainActivity.sharedWeb);
-            Intent i = new Intent(this, BackActivity.class);
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
-            wait=false;
+            Intent i = new Intent(this, MainActivity.class);             
             startActivity(i);
             finishAndRemoveTask();
         });
