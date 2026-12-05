@@ -202,7 +202,6 @@ public class MainActivity extends Activity {
         super.onPause();
         android.os.SystemClock.sleep(500);
         if (!isAppForeground()) {
-            ZeroActivity.wait = true;
             android.os.SystemClock.sleep(1000);
         }
     }
@@ -210,8 +209,9 @@ public class MainActivity extends Activity {
     @Override
     protected void onStop() {        
         super.onStop();         
-        android.os.SystemClock.sleep(500);               
-        while (!isAppForeground() && isMainActivityInStack() && isAudioPlaying()) {
+        android.os.SystemClock.sleep(500);    
+        int i=0;
+        while (i++ < 30 && !isAppForeground() && isMainActivityInStack() && isAudioPlaying()) {
             ZeroActivity.wait = true;
             android.os.SystemClock.sleep(500);             
         }                              
@@ -220,12 +220,6 @@ public class MainActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
-        if (ZeroActivity.wait) {
-           Intent i = new Intent(this, SecurityActivity.class);
-           i.addFlags(Intent.FLAG_ACTIVITY_NEW_DOCUMENT | Intent.FLAG_ACTIVITY_MULTIPLE_TASK);
-           startActivity(i);     
-           moveTaskToBack(true);
-        }
         
         if (sharedWeb != null) {
             attachToUI();
@@ -280,9 +274,7 @@ public class MainActivity extends Activity {
             ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
     setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE);    
-
     }
-
 
     private void hideFullscreenView(boolean notifyPage) {
     if (fsView == null) return;
@@ -299,15 +291,5 @@ public class MainActivity extends Activity {
     setRequestedOrientation(fsPrevOrientation);
     if (notifyPage && cb != null) cb.onCustomViewHidden();
     }
-
-    @Override
-    public void onBackPressed() {   
-    }
-
-    @Override
-    protected void onUserLeaveHint() {
-        
-    }
-
     
 }
