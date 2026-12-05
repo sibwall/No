@@ -212,7 +212,6 @@ public class MainActivity extends Activity {
         android.os.SystemClock.sleep(500);    
         int i=0;
         while (i++ < 30 && !isAppForeground() && isMainActivityInStack() && isAudioPlaying()) {
-            ZeroActivity.wait = true;
             android.os.SystemClock.sleep(500);             
         }                              
     }
