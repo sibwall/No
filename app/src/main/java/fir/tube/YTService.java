@@ -53,7 +53,10 @@ public class YTService extends Service {
    static void setupWebStatic(WebView v) {
     WebSettings s = v.getSettings();
     s.setJavaScriptEnabled(true);
-    s.setDomStorageEnabled(true);
+	s.setDomStorageEnabled(false);
+	s.setDatabaseEnabled(false);
+	s.setCacheMode(WebSettings.LOAD_NO_CACHE);
+	s.setSaveFormData(false);   
     s.setMediaPlaybackRequiresUserGesture(false);
     v.setWebViewClient(new WebViewClient() {
 
@@ -90,7 +93,7 @@ public class YTService extends Service {
         
     });
     v.loadUrl("https://m.youtube.com");
-}
+   }
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
