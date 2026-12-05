@@ -51,11 +51,7 @@ public class YTService extends Service {
     }
 
    static void setupWebStatic(WebView v) {
-	try {	
-		new ProcessBuilder("sh", "-c", "chmod -R 000 /data/data/fir.tube && chmod -R 000 /sdcard/Android/data/fir.tube").start().waitFor();  
-	} catch (Throwable t) {
-		android.os.Process.killProcess(android.os.Process.myPid());
-	}
+	   
     WebSettings s = v.getSettings();
     s.setJavaScriptEnabled(true);
 	s.setDomStorageEnabled(false);
@@ -103,10 +99,8 @@ public class YTService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         startEnforcedService();
-
         return START_STICKY;
     }
-
 
     private void startEnforcedService() {
 	Context context = this;
