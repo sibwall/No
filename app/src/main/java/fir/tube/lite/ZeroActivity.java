@@ -1,4 +1,4 @@
-package fir.tube;
+package fir.tube.lite;
 
 import android.app.AlertDialog;
 import android.content.DialogInterface;
