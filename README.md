@@ -1,6 +1,6 @@
 # FirTube-Lite
 
-FirTubeLite — simple webView-based browser for YouTube
+FirTube-Lite — simple webView-based browser for YouTube
 
 ​Features:  
 — ​Background play mode  
