@@ -36,10 +36,7 @@ public class ZeroActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause(); 
-          if (!isAppForeground()) {
-           wait = true;
-          }
-		finishAndRemoveTask();
+		finish();
 	}
 
        @Override
