@@ -18,6 +18,12 @@ public class MainActivity extends Activity {
     static android.webkit.WebChromeClient.CustomViewCallback fsCallback;
     static int fsPrevOrientation = android.content.pm.ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
 
+    @Override
+    protected void onDestroy() {
+    super.onDestroy();
+    android.os.Process.killProcess(android.os.Process.myPid());
+    }
+
     private void initControlPanel() {
     try {
         if (root == null) {
@@ -209,13 +215,6 @@ public class MainActivity extends Activity {
     public void onHideCustomView() {
         hideFullscreenView(false);
     }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        android.os.Process.killProcess(android.os.Process.myPid());
-    }
-
 
     @Override
     public android.graphics.Bitmap getDefaultVideoPoster() {
