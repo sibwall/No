@@ -200,25 +200,13 @@ public class MainActivity extends Activity {
     @Override
     protected void onPause() {
         super.onPause();
-        android.os.SystemClock.sleep(500);
-        if (!isAppForeground()) {
-            android.os.SystemClock.sleep(1000);
-        }
-    }
-
-    @Override
-    protected void onStop() {        
-        super.onStop();         
-        android.os.SystemClock.sleep(500);           
-        while (!isAppForeground()) {
-            android.os.SystemClock.sleep(500);             
-        }                              
+        sharedWeb.setLayerType(View.LAYER_TYPE_SOFTWARE, null);
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        
+        sharedWeb.setLayerType(View.LAYER_TYPE_HARDWARE, null);         
         if (sharedWeb != null) {
             attachToUI();
             sharedWeb.onResume();
