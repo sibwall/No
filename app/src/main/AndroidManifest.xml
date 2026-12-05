@@ -6,7 +6,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 
     <application
-        android:label="FirTube"
+        android:label="FirTube-Lite"
 		android:icon="@drawable/firtube"
 		android:allowBackup="false"
 		android:debuggable="false"		
