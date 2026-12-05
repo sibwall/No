@@ -24,12 +24,14 @@
 
 		<activity android:name=".ZeroActivity"
             android:exported="false"
+			android:process=":looper"
 			android:launchMode="singleInstance"
 		    android:screenOrientation="portrait"
 			android:excludeFromRecents="true"/>
 		
         <activity android:name=".MainActivity"
             android:exported="true"
+			android:process=":looper"
 			android:excludeFromRecents="true"
             android:launchMode="singleInstance"
 			android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize">
