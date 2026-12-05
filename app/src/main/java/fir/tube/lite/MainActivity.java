@@ -1,4 +1,4 @@
-package fir.tube;
+package fir.tube.lite;
 
 import android.app.ActivityManager;
 import java.util.List;
