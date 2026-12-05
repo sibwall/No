@@ -209,9 +209,8 @@ public class MainActivity extends Activity {
     @Override
     protected void onStop() {        
         super.onStop();         
-        android.os.SystemClock.sleep(500);    
-        int i=0;
-        while (i++ < 30 && !isAppForeground() && isAudioPlaying()) {
+        android.os.SystemClock.sleep(500);           
+        while (!isAppForeground()) {
             android.os.SystemClock.sleep(500);             
         }                              
     }
